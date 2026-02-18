@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>FFH4X vt</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background: #0a0a0a;
+    color:white;
+}
+
+#painel{
+    width:300px;
+    background:#111;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 20px red;
+    position:fixed;
+    top:50px;
+    left:20px;
+}
+
+h2{
+    text-align:center;
+    color:red;
+}
+
+button, input{
+    width:100%;
+    margin:5px 0;
+    padding:8px;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    background:red;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkred;
+}
+
+.slider{
+    width:100%;
+}
+
+#status{
+    text-align:center;
+    margin-top:10px;
+    font-size:14px;
+    color:lime;
+}
+
+.hide-btn{
+    position:fixed;
+    top:10px;
+    left:20px;
+    background:black;
+    border:1px solid red;
+}
+</style>
+</head>
+<body>
+
+<button class="hide-btn" onclick="togglePainel()">Esconder / Mostrar</button>
+
+<div id="painel">
+    <h2>FFH4X vt</h2>
+
+    <button id="injectBtn" onclick="injetar()">INJETAR</button>
+    <div id="status"></div>
+
+    <hr>
+
+    <label>Aimbot Força</label>
+    <input type="range" class="slider" min="0" max="100" onchange="resetInject()">
+
+    <label>FOV</label>
+    <input type="range" class="slider" min="0" max="360" onchange="resetInject()">
+
+    <button onclick="resetInject()">Cabeça</button>
+    <button onclick="resetInject()">Pescoço</button>
+    <button onclick="resetInject()">Peito</button>
+
+</div>
+
+<script>
+let injetado = false;
+
+function injetar(){
+    let btn = document.getElementById("injectBtn");
+    let status = document.getElementById("status");
+
+    btn.disabled = true;
+    btn.innerText = "INJETANDO...";
+    status.innerText = "Injetando código...";
+
+    setTimeout(()=>{
+        btn.innerText = "INJETADO";
+        status.innerText = "Códigos injetados com sucesso";
+        btn.disabled = false;
+        injetado = true;
+    },5000);
+}
+
+function resetInject(){
+    if(injetado){
+        let btn = document.getElementById("injectBtn");
+        let status = document.getElementById("status");
+
+        btn.innerText = "INJETAR";
+        status.innerText = "";
+        injetado = false;
+    }
+}
+
+function togglePainel(){
+    let painel = document.getElementById("painel");
+    if(painel.style.display === "none"){
+        painel.style.display = "block";
+    } else {
+        painel.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
